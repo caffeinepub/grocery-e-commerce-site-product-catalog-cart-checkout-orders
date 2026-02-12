@@ -1,0 +1,246 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Grocery storefront frontend (catalog, cart, checkout, orders)",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Build the catalog UI with product listing, category filtering, text search, and Add to Cart controls.",
+      "acceptanceCriteria": [
+        "Users can browse a product grid/list and see core product info (image, name, price/unit).",
+        "Users can filter by category and search by name/description keywords.",
+        "Add to Cart is available from the catalog listing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "create",
+          "description": "Create the catalog page that renders a grocery-themed hero section, category filter UI, text search input, and a product grid with Add to Cart actions. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable product card for catalog rendering (image, name, price/unit, in-stock indicator, Add to Cart). Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/CategoryFilter.tsx",
+          "operation": "create",
+          "description": "Create a category filter control that can render category options (including icons sprite usage) and an 'All' option. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/productImages.ts",
+          "operation": "create",
+          "description": "Add a small helper that maps Product.imageKey/category to a static image URL and provides fallback to the generated placeholder image for missing/unknown keys."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Add app routing/navigation wiring so the catalog page is reachable as the main storefront route (e.g., '/'). Ensure the catalog page is not orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement a persistent cart UI with quantity adjustments, remove actions, and totals.",
+      "acceptanceCriteria": [
+        "Cart page shows line items with quantity steppers and remove actions.",
+        "Subtotal updates correctly when quantities change.",
+        "Refreshing the page preserves cart contents."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/cart/cartTypes.ts",
+          "operation": "create",
+          "description": "Define cart item types and derived total helpers used across catalog/cart/checkout (kept frontend-only and serializable for localStorage)."
+        },
+        {
+          "path": "frontend/src/features/cart/cartStorage.ts",
+          "operation": "create",
+          "description": "Implement localStorage persistence utilities (load/save/clear) for cart state so refresh preserves contents."
+        },
+        {
+          "path": "frontend/src/features/cart/CartProvider.tsx",
+          "operation": "create",
+          "description": "Create a Cart context/provider with actions: add item, remove item, set quantity, clear cart; hydrate and persist via localStorage."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Expose a small hook that reads/writes cart state from CartProvider for use by catalog, cart, and checkout."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create the cart page UI: list line items, quantity steppers, remove button, subtotal/estimated total, and navigation to checkout. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the routed app with CartProvider and wire a route for the Cart page so it is reachable via navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement checkout form, submit order via React Query mutation, then clear cart and show confirmation.",
+      "acceptanceCriteria": [
+        "Checkout form validates required fields before submission.",
+        "Submitting checkout creates an order in the backend tied to the current user principal (anonymous allowed if template supports; otherwise require Internet Identity login).",
+        "After successful order creation, cart clears and confirmation UI displays the created order id and summary."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/orders/orderFormValidation.ts",
+          "operation": "create",
+          "description": "Add lightweight client-side validation for delivery details (required fields, basic phone/email formatting rules as applicable) used by the checkout page."
+        },
+        {
+          "path": "frontend/src/api/orders.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for placing an order and (where needed) reading back order details using the backend actor from useActor. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create checkout page UI: delivery details form, order summary from cart, submit button; use React Query mutation to submit order; show loading/error states; on success clear cart and navigate to confirmation. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation UI that shows created order id and a summary of purchased line items/totals (sourced from cart snapshot and/or backend read if needed), plus links back to catalog/orders."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire routes for Checkout and Order Confirmation screens and ensure navigation from cart -> checkout -> confirmation is connected."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add an Orders page that shows the current user's past orders (newest first) with status and item summary.",
+      "acceptanceCriteria": [
+        "Orders page loads orders for the current caller and displays them sorted by newest first.",
+        "Each order shows status, total, created date/time, and item list summary."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/orders.ts",
+          "operation": "modify",
+          "description": "Add a React Query hook for listing orders for the current caller (using identity principal when available), and standardize sorting (newest first) at the UI layer."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "create",
+          "description": "Create Orders page UI with loading/empty/error states and order cards displaying status, created date/time, total, and line-item summary. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/format.ts",
+          "operation": "create",
+          "description": "Add formatting helpers for money and timestamps (e.g., turning backend bigint time into a readable local date/time) used by Orders and Confirmation pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Orders route into the app navigation so the page is reachable and not orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a consistent grocery-themed visual design system across navigation, catalog, cart, checkout, and orders using Tailwind and existing UI components.",
+      "acceptanceCriteria": [
+        "App has consistent header/navigation and page layout across all screens.",
+        "Theme is clearly grocery-themed and does not use blue/purple as primary brand colors.",
+        "Catalog cards, buttons, forms, and empty/loading states have consistent styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles/Tailwind layers and set CSS variables for a grocery palette (greens/oranges/earth tones) to drive shadcn-ui theming; ensure consistent typography and spacing rules across pages."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions only as needed to support the grocery design system (e.g., container defaults, font stack, additional semantic tokens) while keeping primary brand colors non-blue/non-purple."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout with consistent header/navigation (links to Catalog, Cart, Orders), responsive container, and shared empty/loading/error presentation wrappers. Compose existing shadcn-ui components (do not edit them). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap routed pages with AppLayout to ensure consistent header/navigation and shared layout across all screens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Use React Query for all backend reads/writes and provide clear loading/empty/error states on each screen.",
+      "acceptanceCriteria": [
+        "All data reads/writes to the backend are performed via React Query hooks.",
+        "Catalog, checkout, and orders pages show meaningful loading and error UI states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/products.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for product listing and (if used by UI) product detail reads using the backend actor from useActor; ensure query keys are stable and errors are surfaced to the UI."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Switch product loading to React Query hook(s) and render explicit loading/empty/error UI states for the catalog."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Ensure order placement uses a React Query mutation and renders clear loading and error states (including backend rejection/trap messaging) and disables repeated submissions."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "modify",
+          "description": "Ensure Orders listing uses a React Query hook and renders clear loading/empty/error UI states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Include required generated static images under frontend/public/assets/generated and render them in the UI without routing image bytes through the backend.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Catalog/home uses the hero/banner image and products fall back to placeholder imagery when needed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/grocery-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero/banner image asset at the exact path frontend/public/assets/generated/grocery-hero.dim_1600x600.png and ensure it is referenced directly by the frontend (no backend image routing)."
+        },
+        {
+          "path": "frontend/public/assets/generated/category-icons-sprite.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated category icons sprite at the exact path frontend/public/assets/generated/category-icons-sprite.dim_1024x1024.png and use it for category filter/iconography in the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-placeholder.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated product placeholder image at the exact path frontend/public/assets/generated/product-placeholder.dim_512x512.png and use it as the fallback image in catalog/product cards."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Render the hero/banner using frontend/public/assets/generated/grocery-hero.dim_1600x600.png and ensure product cards fall back to frontend/public/assets/generated/product-placeholder.dim_512x512.png when Product.imageKey is missing."
+        },
+        {
+          "path": "frontend/src/components/CategoryFilter.tsx",
+          "operation": "modify",
+          "description": "Render category icons using frontend/public/assets/generated/category-icons-sprite.dim_1024x1024.png to support the grocery-themed category filtering UI."
+        }
+      ]
+    }
+  ]
+}

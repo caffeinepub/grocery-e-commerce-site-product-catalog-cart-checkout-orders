@@ -1,0 +1,183 @@
+{
+  "kind": "build_request",
+  "title": "Grocery e-commerce site (product catalog, cart, checkout, orders)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the backend data model and API for a grocery storefront: products (id, name, description, category, price, unit, imageKey, inStock/quantity), and orders (id, buyer principal, line items, totals, status, timestamps). Include stable storage so products and orders persist across canister upgrades.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods to: list products, get product by id, create order, list orders for current caller.",
+        "Data persists across canister upgrade (stable storage patterns used)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Seed the app with an initial set of grocery products (at least 20 items across multiple categories like Produce, Dairy, Bakery, Pantry) so the storefront is usable immediately after deployment.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On a fresh deploy, product listing returns >= 20 products spanning >= 4 categories.",
+        "Each seeded product includes name, category, price, unit, description, and imageKey."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the storefront UI: a home/catalog page that lists products with image, name, price/unit, and an Add to Cart control; include category filtering and text search.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can browse a product grid/list and see core product info (image, name, price/unit).",
+        "Users can filter by category and search by name/description keywords.",
+        "Add to Cart is available from the catalog listing."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a cart experience on the frontend: view cart items, adjust quantities, remove items, and show subtotal/estimated total. Cart state should persist locally (e.g., localStorage) so a refresh does not clear it.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart page shows line items with quantity steppers and remove actions.",
+        "Subtotal updates correctly when quantities change.",
+        "Refreshing the page preserves cart contents."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement checkout and order placement: collect basic delivery details (name, phone/email, delivery address, optional note) and submit an order to the backend; after success, clear the cart and show an order confirmation screen.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout form validates required fields before submission.",
+        "Submitting checkout creates an order in the backend tied to the current user principal (anonymous allowed if template supports; otherwise require Internet Identity login).",
+        "After successful order creation, cart clears and confirmation UI displays the created order id and summary."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add an Orders page where the current user can view their past orders (most recent first) including status and line-item summary.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Orders page loads orders for the current caller and displays them sorted by newest first.",
+        "Each order shows status, total, created date/time, and item list summary."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add a coherent, grocery-themed visual design system across the app (colors, typography, spacing, component styling) using Tailwind + existing UI components, with a distinctive non-blue/non-purple palette and consistent layout for navigation, catalog, cart, and checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has consistent header/navigation and page layout across all screens.",
+        "Theme is clearly grocery-themed and does not use blue/purple as primary brand colors.",
+        "Catalog cards, buttons, forms, and empty/loading states have consistent styling."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Use React Query for all backend data fetching/mutations (product list, product details if present, order creation, order listing) and provide clear loading, empty, and error states for each screen.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All data reads/writes to the backend are performed via React Query hooks.",
+        "Catalog, checkout, and orders pages show meaningful loading and error UI states."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Generate and include required static images in frontend/public/assets/generated, and render them in the UI (hero/banner and product placeholder imagery) without routing image bytes through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a site for selling grocery products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Catalog/home uses the hero/banner image and products fall back to placeholder imagery when needed."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or any other immutablePaths; compose existing UI components instead.",
+    "Do not add third-party authentication providers; only Internet Identity is allowed if authentication is needed.",
+    "No external databases or third-party backends."
+  ],
+  "nonGoals": [
+    "Integrating real payments (Stripe/credit card processing) or shipping carrier integrations.",
+    "Advanced admin portal for inventory management (bulk import/export, promotions, coupons).",
+    "Real-time order tracking or live chat support."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Grocery storefront hero banner illustration with fresh produce on a warm light background (grocery-hero.dim_1600x600.png)",
+      "Set of 6 category icon illustrations in a consistent style: Produce, Dairy, Bakery, Pantry, Beverages, Frozen (category-icons-sprite.dim_1024x1024.png)",
+      "Product image placeholder illustration (product-placeholder.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}

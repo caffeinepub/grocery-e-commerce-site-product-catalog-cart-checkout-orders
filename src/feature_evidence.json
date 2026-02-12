@@ -1,0 +1,160 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-storefront-ui-a-home-catalog-page-that-lists-products-with-image-name-price-unit-and-an-add-to-cart-control-include-category-filtering-and-text-search",
+      "featureTitle": "Build the storefront UI: a home/catalog page that lists products with image, name, price/unit, and an Add to Cart control; include category filtering and text search.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CategoryFilter.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/lib/productImages.ts",
+        "frontend/src/pages/CatalogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-cart-experience-on-the-frontend-view-cart-items-adjust-quantities-remove-items-and-show-subtotal-estimated-total-cart-state-should-persist-locally-e-g-localstorage-so-a-refresh-does-not-clear-it",
+      "featureTitle": "Implement a cart experience on the frontend: view cart items, adjust quantities, remove items, and show subtotal/estimated total. Cart state should persist locally (e.g., localStorage) so a refresh does not clear it.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/cart/CartProvider.tsx",
+        "frontend/src/features/cart/cartStorage.ts",
+        "frontend/src/features/cart/cartTypes.ts",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-checkout-and-order-placement-collect-basic-delivery-details-name-phone-email-delivery-address-optional-note-and-submit-an-order-to-the-backend-after-success-clear-the-cart-and-show-an-order-confirmation-screen",
+      "featureTitle": "Implement checkout and order placement: collect basic delivery details (name, phone/email, delivery address, optional note) and submit an order to the backend; after success, clear the cart and show an order confirmation screen.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/api/orders.ts",
+        "frontend/src/features/orders/orderFormValidation.ts",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-orders-page-where-the-current-user-can-view-their-past-orders-most-recent-first-including-status-and-line-item-summary",
+      "featureTitle": "Add an Orders page where the current user can view their past orders (most recent first) including status and line-item summary.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/api/orders.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-grocery-themed-visual-design-system-across-the-app-colors-typography-spacing-component-styling-using-tailwind-existing-ui-components-with-a-distinctive-non-blue-non-purple-palette-and-consistent-layout-for-navigation-catalog-cart-and-checkout",
+      "featureTitle": "Add a coherent, grocery-themed visual design system across the app (colors, typography, spacing, component styling) using Tailwind + existing UI components, with a distinctive non-blue/non-purple palette and consistent layout for navigation, catalog, cart, and checkout.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-react-query-for-all-backend-data-fetching-mutations-product-list-product-details-if-present-order-creation-order-listing-and-provide-clear-loading-empty-and-error-states-for-each-screen",
+      "featureTitle": "Use React Query for all backend data fetching/mutations (product list, product details if present, order creation, order listing) and provide clear loading, empty, and error states for each screen.",
+      "files": [
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-images-in-frontend-public-assets-generated-and-render-them-in-the-ui-hero-banner-and-product-placeholder-imagery-without-routing-image-bytes-through-the-backend",
+      "featureTitle": "Generate and include required static images in frontend/public/assets/generated, and render them in the UI (hero/banner and product placeholder imagery) without routing image bytes through the backend.",
+      "files": [
+        "frontend/src/components/CategoryFilter.tsx",
+        "frontend/src/pages/CatalogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

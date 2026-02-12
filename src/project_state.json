@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a website for selling grocery products (grocery e-commerce site).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Grocery storefront hero banner illustration with fresh produce on a warm light background (grocery-hero.dim_1600x600.png)\n- Set of 6 category icon illustrations in a consistent style: Produce, Dairy, Bakery, Pantry, Beverages, Frozen (category-icons-sprite.dim_1024x1024.png)\n- Product image placeholder illustration (product-placeholder.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-the-storefront-ui-a-home-catalog-page-that-lists-products-with-image-name-price-unit-and-an-add-to-cart-control-include-category-filtering-and-text-search",
+      "title": "Build the storefront UI: a home/catalog page that lists products with image, name, price/unit, and an Add to Cart control; include category filtering and text search.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cart-experience-on-the-frontend-view-cart-items-adjust-quantities-remove-items-and-show-subtotal-estimated-total-cart-state-should-persist-locally-e-g-localstorage-so-a-refresh-does-not-clear-it",
+      "title": "Implement a cart experience on the frontend: view cart items, adjust quantities, remove items, and show subtotal/estimated total. Cart state should persist locally (e.g., localStorage) so a refresh does not clear it.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-checkout-and-order-placement-collect-basic-delivery-details-name-phone-email-delivery-address-optional-note-and-submit-an-order-to-the-backend-after-success-clear-the-cart-and-show-an-order-confirmation-screen",
+      "title": "Implement checkout and order placement: collect basic delivery details (name, phone/email, delivery address, optional note) and submit an order to the backend; after success, clear the cart and show an order confirmation screen.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-orders-page-where-the-current-user-can-view-their-past-orders-most-recent-first-including-status-and-line-item-summary",
+      "title": "Add an Orders page where the current user can view their past orders (most recent first) including status and line-item summary.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-grocery-themed-visual-design-system-across-the-app-colors-typography-spacing-component-styling-using-tailwind-existing-ui-components-with-a-distinctive-non-blue-non-purple-palette-and-consistent-layout-for-navigation-catalog-cart-and-checkout",
+      "title": "Add a coherent, grocery-themed visual design system across the app (colors, typography, spacing, component styling) using Tailwind + existing UI components, with a distinctive non-blue/non-purple palette and consistent layout for navigation, catalog, cart, and checkout.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-react-query-for-all-backend-data-fetching-mutations-product-list-product-details-if-present-order-creation-order-listing-and-provide-clear-loading-empty-and-error-states-for-each-screen",
+      "title": "Use React Query for all backend data fetching/mutations (product list, product details if present, order creation, order listing) and provide clear loading, empty, and error states for each screen.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-images-in-frontend-public-assets-generated-and-render-them-in-the-ui-hero-banner-and-product-placeholder-imagery-without-routing-image-bytes-through-the-backend",
+      "title": "Generate and include required static images in frontend/public/assets/generated, and render them in the UI (hero/banner and product placeholder imagery) without routing image bytes through the backend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a grocery e-commerce website for selling grocery products.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create the backend data model and API for a grocery storefront: products (id, name, description, category, price, unit, imageKey, inStock/quantity), and orders (id, buyer principal, line items, totals, status, timestamps). Include stable storage so products and orders persist across canister upgrades.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Seed the app with an initial set of grocery products (at least 20 items across multiple categories like Produce, Dairy, Bakery, Pantry) so the storefront is usable immediately after deployment.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Grocery e-commerce site (product catalog, cart, checkout, orders)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

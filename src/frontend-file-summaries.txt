@@ -1,0 +1,21 @@
+{
+  "frontend/src/index.css": "Global styles with a fresh grocery-themed OKLCH color system featuring greens and earth tones for light and dark modes.",
+  "frontend/src/App.tsx": "Main app component with TanStack Router setup, cart provider, theme provider, and routes for catalog, cart, checkout, order confirmation, and orders pages.",
+  "frontend/src/components/AppLayout.tsx": "Shared layout component with sticky header navigation, cart badge, login/logout functionality, and footer with caffeine.ai attribution.",
+  "frontend/src/pages/CatalogPage.tsx": "Product catalog page with hero banner, category filtering, search functionality, and responsive product grid with loading and error states.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component displaying product image, name, description, price, category badge, stock status, and add-to-cart button.",
+  "frontend/src/components/CategoryFilter.tsx": "Horizontal scrollable category filter with emoji icons for filtering products by category.",
+  "frontend/src/lib/productImages.ts": "Helper function that maps product image keys to URLs with fallback to placeholder image.",
+  "frontend/src/features/cart/cartTypes.ts": "TypeScript types and utility functions for cart items, subtotal, delivery fee, and total calculations.",
+  "frontend/src/features/cart/cartStorage.ts": "LocalStorage persistence utilities for loading, saving, and clearing cart state with bigint serialization handling.",
+  "frontend/src/features/cart/CartProvider.tsx": "React context provider managing cart state with add, remove, update quantity, and clear operations, persisted to localStorage.",
+  "frontend/src/hooks/useCart.ts": "Custom hook providing access to cart context with type safety.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying line items with quantity controls, remove buttons, order summary, and checkout navigation.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page with delivery details form, validation, authentication check, order summary, and order placement via React Query mutation.",
+  "frontend/src/features/orders/orderFormValidation.ts": "Client-side validation logic for delivery details form fields with error messages.",
+  "frontend/src/api/orders.ts": "React Query hooks for placing orders, fetching user orders, and fetching individual order details from the backend.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page displaying order details, line items, delivery information, and navigation to orders or catalog.",
+  "frontend/src/pages/OrdersPage.tsx": "Orders history page showing all user orders with status badges, line items, totals, and delivery information sorted by newest first.",
+  "frontend/src/lib/format.ts": "Utility functions for formatting prices as currency and timestamps as human-readable dates.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for fetching all products from the backend with proper actor dependency handling."
+}

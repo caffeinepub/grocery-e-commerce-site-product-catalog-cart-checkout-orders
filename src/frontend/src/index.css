@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Fresh grocery palette - greens and earth tones */
+        --background: 0.99 0 0;
+        --foreground: 0.20 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.20 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0 0;
+        /* Primary: Fresh green */
+        --primary: 0.55 0.15 145;
+        --primary-foreground: 0.99 0 0;
+        /* Secondary: Warm earth tone */
+        --secondary: 0.92 0.02 85;
+        --secondary-foreground: 0.25 0 0;
+        --muted: 0.96 0.01 85;
+        --muted-foreground: 0.50 0 0;
+        /* Accent: Orange/carrot */
+        --accent: 0.70 0.18 45;
+        --accent-foreground: 0.99 0 0;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.99 0 0;
+        --border: 0.90 0.01 85;
+        --input: 0.90 0.01 85;
+        --ring: 0.55 0.15 145;
+        --chart-1: 0.55 0.15 145;
+        --chart-2: 0.70 0.18 45;
+        --chart-3: 0.65 0.12 85;
+        --chart-4: 0.60 0.20 25;
+        --chart-5: 0.50 0.10 200;
+    }
+
+    .dark {
+        --background: 0.15 0 0;
+        --foreground: 0.95 0 0;
+        --card: 0.18 0 0;
+        --card-foreground: 0.95 0 0;
+        --popover: 0.20 0 0;
+        --popover-foreground: 0.95 0 0;
+        --primary: 0.60 0.15 145;
+        --primary-foreground: 0.10 0 0;
+        --secondary: 0.25 0.02 85;
+        --secondary-foreground: 0.95 0 0;
+        --muted: 0.25 0.01 85;
+        --muted-foreground: 0.65 0 0;
+        --accent: 0.65 0.18 45;
+        --accent-foreground: 0.10 0 0;
+        --destructive: 0.60 0.22 25;
+        --destructive-foreground: 0.95 0 0;
+        --border: 0.30 0.01 85;
+        --input: 0.30 0.01 85;
+        --ring: 0.60 0.15 145;
+        --chart-1: 0.60 0.15 145;
+        --chart-2: 0.65 0.18 45;
+        --chart-3: 0.60 0.12 85;
+        --chart-4: 0.55 0.20 25;
+        --chart-5: 0.55 0.10 200;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
